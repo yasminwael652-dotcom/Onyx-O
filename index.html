@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ar">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+    <title>ONYX | Beyond Time & Space</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&family=Noto+Kufi+Arabic:wght@300;400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body class="page-home">
+
+    <!-- Stars canvas + nebula — always on top of z-index stack behind everything -->
+    <canvas id="bg"></canvas>
+    <div class="nebula-overlay"></div>
+
+    <div id="cursor"></div>
+    <div id="scroll-progress"></div>
+    <div id="page-transition"></div>
+    <div id="portal-overlay"></div>
+
+    <div id="section-counter">
+      <div class="counter-dot active" title="Home"></div>
+      <div class="counter-dot" title="About"></div>
+      <div class="counter-dot" title="Movies"></div>
+      <div class="counter-dot" title="Characters"></div>
+      <div class="counter-dot" title="NASA"></div>
+      <div class="counter-dot" title="Earth"></div>
+      <div class="counter-dot" title="Quotes"></div>
+    </div>
+
+    <button id="music-btn" onclick="toggleMusic()">🔈 تشغيل الموسيقى</button>
+
+    <audio id="space-audio" loop>
+      <source src="audio/WhatsApp Audio 2026-04-24 at 2.39.48 AM.mpeg" type="audio/mpeg" />
+    </audio>
+
+    <nav>
+      <div class="logo" id="nav-logo" onclick="goHome()" style="cursor:none">ONYX</div>
+      <div class="nav-links">
+        <a href="#" onclick="goHome(); return false;">Home</a>
+        <a href="#" onclick="goMovies(); return false;">Movies</a>
+        <a href="#" class="nav-contact" onclick="goContact(); return false;">Connect with us</a>
+      </div>
+    </nav>
+
+    <!-- ==================== HOME PAGE SECTIONS ==================== -->
+
+    <div id="hero">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <div class="hero-eyebrow">Galactic Experience · 2026</div>
+      <div id="hero-title-wrap">
+        <h1><span id="letter-o">O</span><span id="hero-rest">NYX</span></h1>
+        <div class="glitch-1">ONYX</div>
+        <div class="glitch-2">ONYX</div>
+      </div>
+      <p class="hero-sub">Beyond Time &amp; Space</p>
+      <div class="hero-scroll-hint">
+        <div class="scroll-line"></div>
+        <span>Scroll to Explore</span>
+      </div>
+    </div>
+
+    <div id="about-section">
+      <div class="about-content">
+        <h2 class="about-title">Our <span>Story</span></h2>
+        <p class="about-text">
+          ONYX is a cinematic space-themed website that takes you beyond time
+          and reality into the mysteries of the universe. It explores the beauty
+          of space through sci-fi movies, planets, stars, and immersive visual
+          storytelling.
+        </p>
+        <div class="about-stats">
+          <div class="stat">
+            <span class="stat-num">500+</span>
+            <span class="stat-label">Film</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">4K</span>
+            <span class="stat-label">Quality</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">∞</span>
+            <span class="stat-label">Universe</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-visuals">
+        <div class="about-glow-orb"></div>
+        <div class="hex-swap-wrap">
+          <div class="hex-swap-1">
+            <img src="image/WhatsApp Image 2026-04-28 at 6.15.54 PM.jpeg" alt="space" />
+          </div>
+          <div class="hex-swap-2">
+            <img src="image/WhatsApp Image 2026-04-28 at 6.17.01 PM.jpeg" alt="galaxy" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="gallery-container">
+      <div class="gallery-title">— Scroll to Orbit the Collection —</div>
+    </div>
+
+    <div id="characters-section">
+      <div class="chars-title">— Iconic Characters of the Cosmos —</div>
+      <div class="characters-grid" id="characters-grid"></div>
+    </div>
+
+    <div id="explore-viewport">
+      <section class="explore-slide nasa-section">
+        <div class="nasa-grid-mini">
+          <div class="nasa-hex-item"><img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&q=80&w=300" alt="nasa1" /></div>
+          <div class="nasa-hex-item"><img src="https://images.unsplash.com/photo-1454789548928-9efd52dc4031?auto=format&fit=crop&q=80&w=300" alt="nasa2" /></div>
+          <div class="nasa-hex-item"><img src="https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&q=80&w=300" alt="nasa3" /></div>
+          <div class="nasa-hex-item"><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=300" alt="nasa4" /></div>
+          <div class="nasa-hex-item"><img src="https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?auto=format&fit=crop&q=80&w=300" alt="nasa5" /></div>
+          <div class="nasa-hex-item"><img src="https://images.unsplash.com/photo-1446776877081-d282a0f896e2?auto=format&fit=crop&q=80&w=300" alt="nasa6" /></div>
+        </div>
+        <div class="nasa-info">
+          <span class="section-tag">Space Agency</span>
+          <h2>NASA & Astronauts</h2>
+          <p>
+            NASA is the United States space agency, established in 1958. It is
+            responsible for space exploration, sending astronauts, and
+            developing rockets and satellites. It has achieved major milestones
+            like landing on the Moon and studying planets and the universe.
+          </p>
+          <div class="nasa-stat-row">
+            <div class="nasa-stat"><span class="num">135</span><span class="lbl">Missions</span></div>
+            <div class="nasa-stat"><span class="num">600+</span><span class="lbl">Astronauts</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="explore-slide earth-section">
+        <div class="planet-description">
+          <span class="section-tag">Our Planet · كوكبنا</span>
+          <h2>الكرة<br />الأرضية</h2>
+          <p>تأمل جمال كوكبنا الأزرق الـ 3D وهو يدور حول نفسه، حيث تلتقي التكنولوجيا بالواقع.</p>
+          <div class="earth-facts">
+            <div class="fact-row">
+              <span class="fact-lbl">المسافة من الشمس</span>
+              <span class="fact-val">149.6M km</span>
+            </div>
+            <div class="fact-row">
+              <span class="fact-lbl">القطر</span>
+              <span class="fact-val">12,742 km</span>
+            </div>
+            <div class="fact-row">
+              <span class="fact-lbl">عمر الكوكب</span>
+              <span class="fact-val">4.5B Years</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Earth canvas is positioned by CSS, controlled by JS -->
+    <canvas id="earth-canvas-fixed"></canvas>
+
+    <footer id="footer">
+      <div id="quotes-rolling">
+        <div class="rolling-label">◈ Words from Beyond the Stars ◈</div>
+        <div class="rolling-track-wrap">
+          <div class="rolling-track" id="rolling-track"></div>
+        </div>
+      </div>
+      <div class="footer-glow-line"></div>
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="footer-logo">ONYX</span>
+          <p>منصة سينمائية كونية تأخذك إلى ما وراء الزمن والفضاء. تجربة بصرية لا مثيل لها في الكون المرئي.</p>
+          <div class="footer-social">
+            <div class="social-icon">𝕏</div>
+            <div class="social-icon">▶</div>
+            <div class="social-icon">◉</div>
+            <div class="social-icon">in</div>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="#" onclick="goHome(); return false;">Home</a></li>
+            <li><a href="#" onclick="goMovies(); return false;">Movies</a></li>
+            <li><a href="#">Characters</a></li>
+            <li><a href="#">NASA</a></li>
+            <li><a href="#">Earth</a></li>
+          </ul>
+        </div>
+        <!-- <div class="footer-col">
+          <h4>Universe</h4>
+          <ul>
+            <li><a href="#">Sci-Fi</a></li>
+            <li><a href="#">Space Docs</a></li>
+            <li><a href="#">4K Streams</a></li>
+            <li><a href="#">Originals</a></li>
+          </ul>
+        </div> -->
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#" onclick="goContact(); return false;">Contact</a></li>
+            <li><a href="#">Press</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 ONYX. All rights reserved across the universe.</p>
+        <span>BEYOND · TIME · AND · SPACE</span>
+      </div>
+    </footer>
+
+    <!-- ==================== MOVIES PAGE ==================== -->
+    <div id="movies-page">
+      <div class="movies-page-inner">
+        <div class="movies-page-title">◈ The Galaxy Collection ◈</div>
+        <div class="movies-grid" id="movies-page-grid"></div>
+      </div>
+    </div>
+
+    <!-- ==================== CONTACT PAGE ==================== -->
+    <div id="contact-page">
+      <div class="contact-page-box">
+        <h2>Connect with Us</h2>
+        <p>Reach out from across the galaxy. We'll respond at the speed of light.</p>
+        <input type="text" placeholder="Your Name" />
+        <input type="email" placeholder="Your Email" />
+        <textarea placeholder="Your message from the stars..."></textarea>
+        <button class="contact-send-btn" onclick="sendContactPage()">TRANSMIT MESSAGE ✦</button>
+        <button class="contact-back-btn" onclick="goHome()">← Return to Universe</button>
+      </div>
+    </div>
+
+    <!-- ==================== MOVIE MODAL ==================== -->
+    <div id="movie-modal">
+      <span class="close-btn-top" onclick="closeModal()">✕</span>
+      <div class="modal-content">
+        <img src="" class="modal-img" id="modalImg" alt="movie poster" />
+        <div class="modal-info">
+          <span class="modal-year" id="modalYear"></span>
+          <h1 id="modalTitle"></h1>
+          <p id="modalDesc"></p>
+          <div class="modal-rating">
+            <span class="stars" id="modalStars">★★★★★</span>
+          </div>
+          <div class="modal-actions">
+            <span class="btn-back-galaxy" onclick="closeModal()">← Back to Galaxy</span>
+            <a id="modalPlayBtn" href="#" target="_blank" class="btn-play" onclick="return handlePlay(event);">
+              <span class="play-icon"></span> Play Movie
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>
